@@ -1,14 +1,17 @@
 import {configureStore} from "@reduxjs/toolkit";
-import message from '../features/message/messageSlice.ts'
-import weather from "../features/weather/weatherSlice.ts";
-
+import city from '../features/city/citySlice.ts'
+import {weatherApi} from "../features/api/weatherActions.ts";
 
 
 
 export const store = configureStore({
     reducer: {
-        weather, message
-    }
+        city,
+        [weatherApi.reducerPath]: weatherApi.reducer
+    },
+
+    middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat(weatherApi.middleware)
+
 })
 
 
