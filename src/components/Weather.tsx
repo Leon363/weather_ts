@@ -7,7 +7,7 @@ const Weather = () => {
 
     if (!city) {
         return (
-            <div className={'infoWeath'}>Enter correct city name</div>
+            <div className={'infoWeath'}>Enter city name</div>
         )
     }
 
