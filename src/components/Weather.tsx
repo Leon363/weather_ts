@@ -3,7 +3,13 @@ import {useGetWeatherByCityQuery} from "../features/api/weatherActions.ts";
 
 const Weather = () => {
     const city = useAppSelector(state => state.city);
-    const {data: weather, error, isLoading} = useGetWeatherByCityQuery(city);
+    const {data: weather, error, isLoading} = useGetWeatherByCityQuery(city, {
+        skip: !city,
+        // refetchOnMountOrArgChange: true,// отмена использования кэша при изменении запроса
+        refetchOnFocus: true, // повторить запрос при возврате на страницу
+        pollingInterval: 1000 * 60 ,  // поторять запрос каждую минуту
+        skipPollingIfUnfocused: true, // пропустить запрос если не в фокусе
+    });
 
     if (!city) {
         return (
